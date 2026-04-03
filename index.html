@@ -190,21 +190,44 @@
       font-weight: 600;
     }
 
-    /* ========== Team section ========== */
-    .team-brand {
-      text-align: center;
-      margin-bottom: 1.5rem;
+    /* ========== Team tab — team name + roster ========== */
+    .team-name-banner {
+      margin: 0 0 1.75rem;
+      padding: 1.15rem 1.35rem;
+      background: linear-gradient(135deg, var(--accent-soft) 0%, rgba(244, 162, 97, 0.08) 100%);
+      border: 1px solid rgba(230, 57, 70, 0.35);
+      border-radius: var(--radius);
+      border-left: 4px solid var(--accent);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
     }
 
-    .team-brand .team-name {
-      display: inline-block;
-      font-size: clamp(2.5rem, 8vw, 3.5rem);
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      color: #fff;
+    .team-name-banner .team-name-label {
+      margin: 0 0 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      border-bottom: 3px solid var(--accent);
-      padding-bottom: 0.25rem;
+      color: var(--text-muted);
+    }
+
+    .team-name-banner .team-name-heading {
+      margin: 0;
+      font-size: clamp(1.85rem, 5vw, 2.65rem);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    table.roster tbody td a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    table.roster tbody td a:hover {
+      color: #fff;
+      text-decoration: underline;
     }
 
     .table-wrap {
@@ -376,9 +399,10 @@
       hidden
     >
       <div class="card">
-        <div class="team-brand">
-          <!-- EDIT: Team name is fixed per spec; roster rows below are placeholders -->
-          <span class="team-name">Yo</span>
+        <!-- Team name: above roster, not inside the table -->
+        <div class="team-name-banner">
+          <p class="team-name-label">Team name</p>
+          <h2 class="team-name-heading">Yo</h2>
         </div>
         <div class="table-wrap">
           <table class="roster">
@@ -387,40 +411,39 @@
                 <th scope="col">First name</th>
                 <th scope="col">Last name</th>
                 <th scope="col">Email</th>
-                <th scope="col">SIS ID</th>
+                <th scope="col">NetID</th>
               </tr>
             </thead>
             <tbody>
-              <!-- EDIT: Replace placeholder names, emails, and SIS IDs -->
               <tr>
-                <td>Alex</td>
-                <td>Chen</td>
-                <td>alex.chen.uni@example.edu</td>
-                <td>acm234</td>
+                <td>Hugo</td>
+                <td>Yu</td>
+                <td><a href="mailto:guo.yu@yale.edu">guo.yu@yale.edu</a></td>
+                <td>gy246</td>
               </tr>
               <tr>
-                <td>Jordan</td>
-                <td>Park</td>
-                <td>j.park.study@example.edu</td>
-                <td>jpk891</td>
+                <td>Linhang</td>
+                <td>Ren</td>
+                <td><a href="mailto:linhang.ren@yale.edu">linhang.ren@yale.edu</a></td>
+                <td>lr694</td>
               </tr>
               <tr>
-                <td>Sam</td>
-                <td>Rivera</td>
-                <td>s.rivera.mail@example.edu</td>
-                <td>srx562</td>
+                <td>Junyi</td>
+                <td>Tang</td>
+                <td><a href="mailto:junyi.tang@yale.edu">junyi.tang@yale.edu</a></td>
+                <td>jt2443</td>
               </tr>
               <tr>
-                <td>Morgan</td>
-                <td>Li</td>
-                <td>morgan.li@example.edu</td>
-                <td>mli447</td>
+                <td>Yuan</td>
+                <td>Lee</td>
+                <td><a href="mailto:yuan.lee@yale.edu">yuan.lee@yale.edu</a></td>
+                <td>hl2247</td>
               </tr>
               <tr>
-                <td>Taylor</td>
-                <td>Okonkwo</td>
-                <td>t.okonkwo@example.edu</td>
-                <td>tok173</td>
+                <td>Amy</td>
+                <td>Qiu</td>
+                <td><a href="mailto:amy.qiu@yale.edu">amy.qiu@yale.edu</a></td>
+                <td>zq67</td>
               </tr>
             </tbody>
           </table>
