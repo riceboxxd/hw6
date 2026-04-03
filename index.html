@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Shocking China — Project Proposal</title>
+  <!-- EDIT: Update page title if needed for submissions -->
+  <style>
+    /* ========== CSS variables — edit palette here ========== */
+    :root {
+      --bg-deep: #0f1419;
+      --bg-card: #1a222d;
+      --bg-elevated: #232d3b;
+      --accent: #e63946;
+      --accent-soft: rgba(230, 57, 70, 0.15);
+      --gold: #f4a261;
+      --text: #e8ecf1;
+      --text-muted: #9aa5b5;
+      --border: rgba(255, 255, 255, 0.08);
+      --shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+      --radius: 12px;
+      --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: Georgia, "Times New Roman", serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg-deep);
+      background-image:
+        radial-gradient(ellipse 120% 80% at 50% -20%, rgba(230, 57, 70, 0.18), transparent),
+        radial-gradient(ellipse 80% 50% at 100% 50%, rgba(244, 162, 97, 0.06), transparent);
+    }
+
+    /* ========== Layout ========== */
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3rem;
+    }
+
+    /* ========== Header ========== */
+    .site-header {
+      text-align: center;
+      padding: 2.5rem 1.5rem 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .site-header .tag-cn {
+      display: inline-block;
+      font-size: 0.95rem;
+      letter-spacing: 0.35em;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      text-transform: none;
+    }
+
+    .site-header h1 {
+      margin: 0 0 0.75rem;
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      background: linear-gradient(135deg, #fff 0%, #e8ecf1 50%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .site-header .subtitle {
+      margin: 0 auto;
+      max-width: 36rem;
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* ========== Tab bar ========== */
+    .tablist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+      margin: 1.5rem 0 1.25rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    .tablist button {
+      appearance: none;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding: 0.65rem 1.35rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
+    }
+
+    .tablist button:hover {
+      color: var(--text);
+      border-color: rgba(230, 57, 70, 0.35);
+      background: var(--bg-elevated);
+    }
+
+    .tablist button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .tablist button[aria-selected="true"] {
+      background: var(--accent-soft);
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(230, 57, 70, 0.3);
+    }
+
+    .tablist button:active {
+      transform: scale(0.98);
+    }
+
+    /* ========== Tab panels ========== */
+    .panel {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .panel.is-active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem 1.85rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      margin: 0 0 1rem;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+
+    .card p {
+      margin: 0 0 1.1rem;
+      color: var(--text-muted);
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .card p strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* ========== Team section ========== */
+    .team-brand {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .team-brand .team-name {
+      display: inline-block;
+      font-size: clamp(2.5rem, 8vw, 3.5rem);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #fff;
+      text-transform: uppercase;
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 0.25rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    table.roster {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: var(--bg-elevated);
+    }
+
+    table.roster thead th {
+      text-align: left;
+      padding: 0.9rem 1rem;
+      background: rgba(230, 57, 70, 0.12);
+      color: #fff;
+      font-weight: 600;
+      border-bottom: 2px solid var(--accent);
+      white-space: nowrap;
+    }
+
+    table.roster tbody td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    table.roster tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.roster tbody tr:hover td {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+    }
+
+    /* ========== Storyboard placeholder ========== */
+    .placeholder-box {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      border: 2px dashed rgba(244, 162, 97, 0.35);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, var(--bg-card) 0%, rgba(35, 45, 59, 0.6) 100%);
+    }
+
+    .placeholder-box h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.5rem;
+      color: #fff;
+    }
+
+    .placeholder-box p {
+      margin: 0.5rem auto 0;
+      max-width: 28rem;
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .placeholder-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      opacity: 0.85;
+    }
+
+    /* ========== Responsive ========== */
+    @media (max-width: 600px) {
+      .wrap {
+        padding: 1.25rem 1rem 2rem;
+      }
+
+      .tablist {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .tablist button {
+        width: 100%;
+      }
+
+      .card {
+        padding: 1.35rem 1.2rem;
+      }
+
+      table.roster {
+        font-size: 0.85rem;
+      }
+
+      table.roster thead th,
+      table.roster tbody td {
+        padding: 0.65rem 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ========== HEADER — edit title / subtitle ========== -->
+  <header class="site-header">
+    <p class="tag-cn" lang="zh">中式震撼</p>
+    <h1>The Shocking China</h1>
+    <p class="subtitle">
+      Your weekly bite-sized video briefing—so global audiences can grasp what’s trending in China, fast.
+    </p>
+  </header>
+
+  <main class="wrap">
+    <!-- ========== TABS — exactly three: Overview, Team, Storyboard ========== -->
+    <div role="tablist" aria-label="Proposal sections" class="tablist">
+      <button type="button" role="tab" id="tab-overview" aria-selected="true" aria-controls="panel-overview">
+        Overview
+      </button>
+      <button type="button" role="tab" id="tab-team" aria-selected="false" aria-controls="panel-team">
+        Team
+      </button>
+      <button type="button" role="tab" id="tab-storyboard" aria-selected="false" aria-controls="panel-storyboard">
+        Storyboard
+      </button>
+    </div>
+
+    <!-- Overview panel -->
+    <section
+      id="panel-overview"
+      class="panel is-active"
+      role="tabpanel"
+      aria-labelledby="tab-overview"
+    >
+      <div class="card">
+        <!-- EDIT: Replace paragraphs with your final proposal copy -->
+        <h2>Project overview</h2>
+        <p>
+          <strong>Motivation.</strong> News from China often reaches overseas audiences as fragmented clips,
+          opaque headlines, or content locked behind language and cultural context. People who want to stay
+          informed struggle to see a coherent picture of what actually mattered in Chinese public conversation
+          each week. <strong>The Shocking China (中式震撼)</strong> addresses that gap by curating and explaining
+          the week’s hottest topics in a format built for how people consume information today: short, vertical,
+          and shareable.
+        </p>
+        <p>
+          <strong>Business and user value.</strong> Viewers abroad—including students, professionals, and
+          curious general audiences—benefit from a reliable weekly rhythm: one highlight reel that distills
+          “this week in China” without requiring them to trawl feeds or read long explainers. For the project,
+          launching <strong>TikTok and Instagram</strong> channels with a consistent weekly publish cadence
+          creates a clear path to audience feedback, iteration, and measurable reach as an MVP media product.
+        </p>
+        <p>
+          <strong>What we will build.</strong> The MVP is an automated pipeline that produces a weekly
+          short-form video summarizing trending themes. Components include: a <strong>data and curation layer</strong>
+          to identify weekly topics; <strong>APIs and lightweight backend services</strong> to orchestrate scripts
+          and assets; <strong>models or templated logic</strong> for summarization and pacing; a
+          <strong>video generation flow</strong> (editing templates, captions, and vertical layout); and
+          <strong>voice / narration</strong> so each episode feels like a finished show, not a slide deck.
+          Short-term, we ship weekly on social; longer term, we aim to add <strong>influencer-style follow-along
+          templates</strong> and eventually <strong>invite celebrities or influencers</strong> to present or
+          co-host, scaling both credibility and reach.
+        </p>
+      </div>
+    </section>
+
+    <!-- Team panel -->
+    <section
+      id="panel-team"
+      class="panel"
+      role="tabpanel"
+      aria-labelledby="tab-team"
+      hidden
+    >
+      <div class="card">
+        <div class="team-brand">
+          <!-- EDIT: Team name is fixed per spec; roster rows below are placeholders -->
+          <span class="team-name">Yo</span>
+        </div>
+        <div class="table-wrap">
+          <table class="roster">
+            <thead>
+              <tr>
+                <th scope="col">First name</th>
+                <th scope="col">Last name</th>
+                <th scope="col">Email</th>
+                <th scope="col">SIS ID</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- EDIT: Replace placeholder names, emails, and SIS IDs -->
+              <tr>
+                <td>Alex</td>
+                <td>Chen</td>
+                <td>alex.chen.uni@example.edu</td>
+                <td>acm234</td>
+              </tr>
+              <tr>
+                <td>Jordan</td>
+                <td>Park</td>
+                <td>j.park.study@example.edu</td>
+                <td>jpk891</td>
+              </tr>
+              <tr>
+                <td>Sam</td>
+                <td>Rivera</td>
+                <td>s.rivera.mail@example.edu</td>
+                <td>srx562</td>
+              </tr>
+              <tr>
+                <td>Morgan</td>
+                <td>Li</td>
+                <td>morgan.li@example.edu</td>
+                <td>mli447</td>
+              </tr>
+              <tr>
+                <td>Taylor</td>
+                <td>Okonkwo</td>
+                <td>t.okonkwo@example.edu</td>
+                <td>tok173</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Storyboard panel — placeholder only; add real storyboard later -->
+    <section
+      id="panel-storyboard"
+      class="panel"
+      role="tabpanel"
+      aria-labelledby="tab-storyboard"
+      hidden
+    >
+      <div class="card">
+        <div class="placeholder-box">
+          <div class="placeholder-icon" aria-hidden="true">▣</div>
+          <h2>Storyboard Coming Soon</h2>
+          <p>
+            This section will include the visual storyboard for our ~30-second vertical social video.
+          </p>
+          <p>
+            Scenes, anchor images, and narration will be added after the team finalizes the concept.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* ========== Tab switching — three tabs only; one panel visible ========== */
+    (function () {
+      var tabs = document.querySelectorAll('[role="tab"]');
+      var panels = document.querySelectorAll('[role="tabpanel"]');
+
+      function showPanel(id) {
+        tabs.forEach(function (tab) {
+          var selected = tab.id === id;
+          tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+        });
+        panels.forEach(function (panel) {
+          var active = panel.id === 'panel-' + id.replace('tab-', '');
+          panel.classList.toggle('is-active', active);
+          panel.hidden = !active;
+        });
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          showPanel(tab.id);
+        });
+      });
+
+      // Initial state: ensure non-active panels are hidden for accessibility
+      showPanel('tab-overview');
+    })();
+  </script>
+</body>
+</html>
